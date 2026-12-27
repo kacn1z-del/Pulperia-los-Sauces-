@@ -1,6 +1,7 @@
 # Caja Pulpería Los Sauces
 
 - `index.html`: toda la página. Sin conexión configurada funciona como demostración.
+- `catalogo-base.csv`: lista base de productos, sin precio ni código. Se carga en *Productos > Importar lista*.
 - `supabase/schema.sql`: la base de datos.
 - `supabase/02-usuarios.sql`: crear y quitar usuarios desde la página.
 - `supabase/03-cliente.sql`: datos del cliente en el tiquete.

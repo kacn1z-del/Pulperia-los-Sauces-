@@ -1,0 +1,325 @@
+codigo;nombre;precio;categoria;unidad;iva;existencia;minimo
+B001;"Imperial lata 350ml";0;Licores;und;13;0;0
+B002;"Imperial botella 350ml";0;Licores;und;13;0;0
+B003;"Imperial litro";0;Licores;und;13;0;0
+B004;"Imperial Light lata 350ml";0;Licores;und;13;0;0
+B005;"Imperial Silver lata 350ml";0;Licores;und;13;0;0
+B006;"Imperial Ultra lata 350ml";0;Licores;und;13;0;0
+B007;"Pilsen lata 350ml";0;Licores;und;13;0;0
+B008;"Pilsen botella 350ml";0;Licores;und;13;0;0
+B009;"Pilsen litro";0;Licores;und;13;0;0
+B010;"Bavaria Gold lata 350ml";0;Licores;und;13;0;0
+B011;"Bavaria Light lata 350ml";0;Licores;und;13;0;0
+B012;"Rock Ice lata 350ml";0;Licores;und;13;0;0
+B013;"Rock Ice Limón lata 350ml";0;Licores;und;13;0;0
+B014;"Heineken lata 350ml";0;Licores;und;13;0;0
+B015;"Heineken botella 330ml";0;Licores;und;13;0;0
+B016;"Corona Extra botella 355ml";0;Licores;und;13;0;0
+B017;"Sol botella 355ml";0;Licores;und;13;0;0
+B018;"Toña lata 350ml";0;Licores;und;13;0;0
+B019;"Smirnoff Ice botella 275ml";0;Licores;und;13;0;0
+B020;"Bamboo lata 350ml";0;Licores;und;13;0;0
+B021;"Six pack Imperial lata";0;Licores;und;13;0;0
+B022;"Six pack Pilsen lata";0;Licores;und;13;0;0
+B023;"Cacique 365ml (pacha)";0;Licores;und;13;0;0
+B024;"Cacique 750ml";0;Licores;und;13;0;0
+B025;"Cacique litro";0;Licores;und;13;0;0
+B026;"Cacique Superior 750ml";0;Licores;und;13;0;0
+B027;"Ron Centenario 5 años 750ml";0;Licores;und;13;0;0
+B028;"Ron Centenario 7 años 750ml";0;Licores;und;13;0;0
+B029;"Ron Centenario 12 años 750ml";0;Licores;und;13;0;0
+B030;"Ron Flor de Caña 4 años 750ml";0;Licores;und;13;0;0
+B031;"Ron Flor de Caña 7 años 750ml";0;Licores;und;13;0;0
+B032;"Ron Flor de Caña 12 años 750ml";0;Licores;und;13;0;0
+B033;"Ron Bacardí Carta Blanca 750ml";0;Licores;und;13;0;0
+B034;"Ron Bacardí Carta Oro 750ml";0;Licores;und;13;0;0
+B035;"Ron Abuelo Añejo 750ml";0;Licores;und;13;0;0
+B036;"Ron Colorado 750ml";0;Licores;und;13;0;0
+B037;"Johnnie Walker Red Label 750ml";0;Licores;und;13;0;0
+B038;"Johnnie Walker Black Label 750ml";0;Licores;und;13;0;0
+B039;"Old Parr 12 años 750ml";0;Licores;und;13;0;0
+B040;"Buchanan's 12 años 750ml";0;Licores;und;13;0;0
+B041;"Chivas Regal 12 años 750ml";0;Licores;und;13;0;0
+B042;"Jack Daniel's 750ml";0;Licores;und;13;0;0
+B043;"J&B 750ml";0;Licores;und;13;0;0
+B044;"Something Special 750ml";0;Licores;und;13;0;0
+B045;"Grant's 750ml";0;Licores;und;13;0;0
+B046;"Black & White 750ml";0;Licores;und;13;0;0
+B047;"Vodka Smirnoff 750ml";0;Licores;und;13;0;0
+B048;"Vodka Absolut 750ml";0;Licores;und;13;0;0
+B049;"Vodka Stolichnaya 750ml";0;Licores;und;13;0;0
+B050;"Vodka Nikolai 750ml";0;Licores;und;13;0;0
+B051;"Tequila Jose Cuervo Especial 750ml";0;Licores;und;13;0;0
+B052;"Tequila Jose Cuervo Tradicional 750ml";0;Licores;und;13;0;0
+B053;"Tequila Don Julio Blanco 750ml";0;Licores;und;13;0;0
+B054;"Tequila El Jimador 750ml";0;Licores;und;13;0;0
+B055;"Ginebra Tanqueray 750ml";0;Licores;und;13;0;0
+B056;"Ginebra Beefeater 750ml";0;Licores;und;13;0;0
+B057;"Vino tinto Clos caja 1L";0;Licores;und;13;0;0
+B058;"Vino blanco Clos caja 1L";0;Licores;und;13;0;0
+B059;"Vino tinto Casillero del Diablo 750ml";0;Licores;und;13;0;0
+B060;"Vino tinto Gato Negro 750ml";0;Licores;und;13;0;0
+B061;"Vino tinto Frontera 750ml";0;Licores;und;13;0;0
+B062;"Vino blanco Frontera 750ml";0;Licores;und;13;0;0
+B063;"Vino espumante 750ml";0;Licores;und;13;0;0
+B064;"Sangría botella 1L";0;Licores;und;13;0;0
+B065;"Crema Baileys 750ml";0;Licores;und;13;0;0
+B066;"Licor Café Rica 750ml";0;Licores;und;13;0;0
+B067;"Jägermeister 700ml";0;Licores;und;13;0;0
+B068;"Rompope 750ml";0;Licores;und;13;0;0
+B069;"Coca-Cola 355ml lata";0;Snacks;und;13;0;0
+B070;"Coca-Cola 600ml";0;Snacks;und;13;0;0
+B071;"Coca-Cola 1.5L";0;Snacks;und;13;0;0
+B072;"Coca-Cola 2.5L";0;Snacks;und;13;0;0
+B073;"Coca-Cola 3L";0;Snacks;und;13;0;0
+B074;"Coca-Cola Sin Azúcar 600ml";0;Snacks;und;13;0;0
+B075;"Fanta Naranja 600ml";0;Snacks;und;13;0;0
+B076;"Fanta Kolita 600ml";0;Snacks;und;13;0;0
+B077;"Fanta Naranja 2.5L";0;Snacks;und;13;0;0
+B078;"Sprite 600ml";0;Snacks;und;13;0;0
+B079;"Sprite 2.5L";0;Snacks;und;13;0;0
+B080;"Fresca 600ml";0;Snacks;und;13;0;0
+B081;"Fresca 2.5L";0;Snacks;und;13;0;0
+B082;"Ginger Ale 355ml lata";0;Snacks;und;13;0;0
+B083;"Ginger Ale 2.5L";0;Snacks;und;13;0;0
+B084;"Soda Club 355ml lata";0;Snacks;und;13;0;0
+B085;"Agua tónica 355ml lata";0;Snacks;und;13;0;0
+B086;"Pepsi 600ml";0;Snacks;und;13;0;0
+B087;"Pepsi 2.5L";0;Snacks;und;13;0;0
+B088;"Té frío Tropical melocotón 500ml";0;Snacks;und;13;0;0
+B089;"Té frío Tropical limón 500ml";0;Snacks;und;13;0;0
+B090;"Tropical frutas 500ml";0;Snacks;und;13;0;0
+B091;"Jugo de naranja 1L";0;Snacks;und;13;0;0
+B092;"Jugo del Valle 500ml";0;Snacks;und;13;0;0
+B093;"Powerade 600ml";0;Snacks;und;13;0;0
+B094;"Gatorade 600ml";0;Snacks;und;13;0;0
+B095;"Red Bull 250ml";0;Snacks;und;13;0;0
+B096;"Monster 473ml";0;Snacks;und;13;0;0
+B097;"Maxi Malta 355ml";0;Snacks;und;13;0;0
+B098;"Agua Cristal 600ml";0;Snacks;und;13;0;0
+B099;"Agua Cristal 1.5L";0;Snacks;und;13;0;0
+B100;"Agua garrafón 5 galones";0;Snacks;und;13;0;0
+B101;"Agua mineral con gas 600ml";0;Snacks;und;13;0;0
+B102;"Hielo bolsa 2kg";0;Abarrotes;und;13;0;0
+B103;"Hielo bolsa 5kg";0;Abarrotes;und;13;0;0
+B104;"Vasos desechables paquete 25";0;Abarrotes;und;13;0;0
+B105;"Vasos desechables paquete 50";0;Abarrotes;und;13;0;0
+B106;"Platos desechables paquete 25";0;Abarrotes;und;13;0;0
+B107;"Cucharas desechables paquete";0;Abarrotes;und;13;0;0
+B108;"Tenedores desechables paquete";0;Abarrotes;und;13;0;0
+B109;"Servilletas paquete";0;Abarrotes;und;13;0;0
+B110;"Bolsas de basura paquete";0;Abarrotes;und;13;0;0
+B111;"Papel aluminio rollo";0;Abarrotes;und;13;0;0
+B112;"Carbón bolsa";0;Abarrotes;und;13;0;0
+B113;"Encendedor";0;Abarrotes;und;13;0;0
+B114;"Fósforos caja";0;Abarrotes;und;13;0;0
+B115;"Candelas paquete";0;Abarrotes;und;13;0;0
+B116;"Derby rojo cajetilla";0;Abarrotes;und;13;0;0
+B117;"Derby azul cajetilla";0;Abarrotes;und;13;0;0
+B118;"Marlboro rojo cajetilla";0;Abarrotes;und;13;0;0
+B119;"Marlboro Gold cajetilla";0;Abarrotes;und;13;0;0
+B120;"Pall Mall cajetilla";0;Abarrotes;und;13;0;0
+B121;"L&M cajetilla";0;Abarrotes;und;13;0;0
+B122;"Viceroy cajetilla";0;Abarrotes;und;13;0;0
+B123;"Papas tostadas bolsa pequeña";0;Snacks;und;13;0;0
+B124;"Papas tostadas bolsa grande";0;Snacks;und;13;0;0
+B125;"Picaritas bolsa";0;Snacks;und;13;0;0
+B126;"Tronaditas bolsa";0;Snacks;und;13;0;0
+B127;"Quesitos bolsa";0;Snacks;und;13;0;0
+B128;"Tortillitas de maíz bolsa";0;Snacks;und;13;0;0
+B129;"Yuquitas bolsa";0;Snacks;und;13;0;0
+B130;"Platanitos bolsa";0;Snacks;und;13;0;0
+B131;"Chicharrones bolsa";0;Snacks;und;13;0;0
+B132;"Maní salado bolsa";0;Snacks;und;13;0;0
+B133;"Maní japonés bolsa";0;Snacks;und;13;0;0
+B134;"Semillas de marañón bolsa";0;Snacks;und;13;0;0
+B135;"Palomitas de microondas";0;Snacks;und;13;0;0
+B136;"Galletas Chiky";0;Snacks;und;13;0;0
+B137;"Galletas María paquete";0;Snacks;und;13;0;0
+B138;"Galletas soda paquete";0;Snacks;und;13;0;0
+B139;"Galletas Oreo paquete";0;Snacks;und;13;0;0
+B140;"Chocolate Gallito";0;Snacks;und;13;0;0
+B141;"Chocolate Snickers";0;Snacks;und;13;0;0
+B142;"Chocolate M&M's";0;Snacks;und;13;0;0
+B143;"Tapita de chocolate";0;Snacks;und;13;0;0
+B144;"Chicles paquete";0;Snacks;und;13;0;0
+B145;"Mentas paquete";0;Snacks;und;13;0;0
+B146;"Confites surtidos bolsa";0;Snacks;und;13;0;0
+B147;"Gomitas bolsa";0;Snacks;und;13;0;0
+B148;"Helado paleta";0;Snacks;und;13;0;0
+B149;"Helado cono";0;Snacks;und;13;0;0
+B150;"Arroz 1.8kg";0;Abarrotes;und;13;0;0
+B151;"Arroz 900g";0;Abarrotes;und;13;0;0
+B152;"Frijoles negros 900g";0;Abarrotes;und;13;0;0
+B153;"Frijoles rojos 900g";0;Abarrotes;und;13;0;0
+B154;"Frijoles molidos 400g";0;Abarrotes;und;13;0;0
+B155;"Azúcar 2kg";0;Abarrotes;und;13;0;0
+B156;"Azúcar 1kg";0;Abarrotes;und;13;0;0
+B157;"Sal 500g";0;Abarrotes;und;13;0;0
+B158;"Café molido 500g";0;Abarrotes;und;13;0;0
+B159;"Café molido 250g";0;Abarrotes;und;13;0;0
+B160;"Café instantáneo frasco";0;Abarrotes;und;13;0;0
+B161;"Aceite vegetal 900ml";0;Abarrotes;und;13;0;0
+B162;"Aceite vegetal 1.8L";0;Abarrotes;und;13;0;0
+B163;"Manteca 454g";0;Abarrotes;und;13;0;0
+B164;"Harina de trigo 1kg";0;Abarrotes;und;13;0;0
+B165;"Masa de maíz 1kg";0;Abarrotes;und;13;0;0
+B166;"Pasta espagueti 250g";0;Abarrotes;und;13;0;0
+B167;"Pasta caracolitos 250g";0;Abarrotes;und;13;0;0
+B168;"Sopa instantánea sobre";0;Abarrotes;und;13;0;0
+B169;"Sopa instantánea en vaso";0;Abarrotes;und;13;0;0
+B170;"Atún en aceite lata";0;Abarrotes;und;13;0;0
+B171;"Atún en agua lata";0;Abarrotes;und;13;0;0
+B172;"Atún con vegetales lata";0;Abarrotes;und;13;0;0
+B173;"Sardinas lata";0;Abarrotes;und;13;0;0
+B174;"Salsa de tomate 400g";0;Abarrotes;und;13;0;0
+B175;"Pasta de tomate sobre";0;Abarrotes;und;13;0;0
+B176;"Mayonesa 400g";0;Abarrotes;und;13;0;0
+B177;"Mostaza 200g";0;Abarrotes;und;13;0;0
+B178;"Salsa Lizano 280ml";0;Abarrotes;und;13;0;0
+B179;"Salsa Lizano 700ml";0;Abarrotes;und;13;0;0
+B180;"Salsa inglesa 150ml";0;Abarrotes;und;13;0;0
+B181;"Chilero botella";0;Abarrotes;und;13;0;0
+B182;"Consomé de pollo sobre";0;Abarrotes;und;13;0;0
+B183;"Cubitos de pollo caja";0;Abarrotes;und;13;0;0
+B184;"Achiote";0;Abarrotes;und;13;0;0
+B185;"Vinagre 500ml";0;Abarrotes;und;13;0;0
+B186;"Maíz dulce lata";0;Abarrotes;und;13;0;0
+B187;"Petit pois lata";0;Abarrotes;und;13;0;0
+B188;"Garbanzos lata";0;Abarrotes;und;13;0;0
+B189;"Leche condensada lata";0;Abarrotes;und;13;0;0
+B190;"Leche evaporada lata";0;Abarrotes;und;13;0;0
+B191;"Leche en polvo 400g";0;Abarrotes;und;13;0;0
+B192;"Avena 400g";0;Abarrotes;und;13;0;0
+B193;"Cereal Corn Flakes caja";0;Abarrotes;und;13;0;0
+B194;"Cereal de chocolate caja";0;Abarrotes;und;13;0;0
+B195;"Gelatina caja";0;Abarrotes;und;13;0;0
+B196;"Mermelada frasco";0;Abarrotes;und;13;0;0
+B197;"Miel de abeja botella";0;Abarrotes;und;13;0;0
+B198;"Tortillas de maíz paquete";0;Abarrotes;und;13;0;0
+B199;"Tortillas de harina paquete";0;Abarrotes;und;13;0;0
+B200;"Leche entera 1L";0;Abarrotes;und;13;0;0
+B201;"Leche semidescremada 1L";0;Abarrotes;und;13;0;0
+B202;"Leche deslactosada 1L";0;Abarrotes;und;13;0;0
+B203;"Leche con chocolate 250ml";0;Abarrotes;und;13;0;0
+B204;"Natilla 250g";0;Abarrotes;und;13;0;0
+B205;"Natilla 500g";0;Abarrotes;und;13;0;0
+B206;"Queso crema 250g";0;Abarrotes;und;13;0;0
+B207;"Queso Turrialba 500g";0;Abarrotes;und;13;0;0
+B208;"Queso amarillo en tajadas";0;Abarrotes;und;13;0;0
+B209;"Queso mozzarella 400g";0;Abarrotes;und;13;0;0
+B210;"Mantequilla barra 115g";0;Abarrotes;und;13;0;0
+B211;"Margarina barra 115g";0;Abarrotes;und;13;0;0
+B212;"Yogurt líquido 200ml";0;Abarrotes;und;13;0;0
+B213;"Yogurt líquido 750ml";0;Abarrotes;und;13;0;0
+B214;"Huevos unidad";0;Abarrotes;und;13;0;0
+B215;"Huevos cartón 15";0;Abarrotes;und;13;0;0
+B216;"Huevos cartón 30";0;Abarrotes;und;13;0;0
+B217;"Salchichón 500g";0;Abarrotes;und;13;0;0
+B218;"Mortadela 250g";0;Abarrotes;und;13;0;0
+B219;"Jamón 250g";0;Abarrotes;und;13;0;0
+B220;"Salchichas paquete";0;Abarrotes;und;13;0;0
+B221;"Chorizo paquete";0;Abarrotes;und;13;0;0
+B222;"Tocineta paquete";0;Abarrotes;und;13;0;0
+B223;"Paté lata";0;Abarrotes;und;13;0;0
+B224;"Pollo entero congelado";0;Abarrotes;und;13;0;0
+B225;"Alitas de pollo bandeja";0;Abarrotes;und;13;0;0
+B226;"Tortas de carne paquete";0;Abarrotes;und;13;0;0
+B227;"Papas a la francesa congeladas 1kg";0;Abarrotes;und;13;0;0
+B228;"Pan cuadrado blanco";0;Abarrotes;und;13;0;0
+B229;"Pan cuadrado integral";0;Abarrotes;und;13;0;0
+B230;"Pan baguette";0;Abarrotes;und;13;0;0
+B231;"Pan para hamburguesa paquete";0;Abarrotes;und;13;0;0
+B232;"Pan para hot dog paquete";0;Abarrotes;und;13;0;0
+B233;"Bizcocho paquete";0;Abarrotes;und;13;0;0
+B234;"Queque seco tajada";0;Abarrotes;und;13;0;0
+B235;"Jabón en polvo 500g";0;Abarrotes;und;13;0;0
+B236;"Jabón en polvo 1.5kg";0;Abarrotes;und;13;0;0
+B237;"Jabón lavaplatos crema 500g";0;Abarrotes;und;13;0;0
+B238;"Jabón lavaplatos líquido 500ml";0;Abarrotes;und;13;0;0
+B239;"Jabón azul barra";0;Abarrotes;und;13;0;0
+B240;"Cloro 1L";0;Abarrotes;und;13;0;0
+B241;"Cloro galón";0;Abarrotes;und;13;0;0
+B242;"Desinfectante 900ml";0;Abarrotes;und;13;0;0
+B243;"Suavizante 800ml";0;Abarrotes;und;13;0;0
+B244;"Limpiavidrios 500ml";0;Abarrotes;und;13;0;0
+B245;"Esponja lavaplatos";0;Abarrotes;und;13;0;0
+B246;"Esponja de alambre";0;Abarrotes;und;13;0;0
+B247;"Paño de cocina";0;Abarrotes;und;13;0;0
+B248;"Papel higiénico 4 rollos";0;Abarrotes;und;13;0;0
+B249;"Papel higiénico 12 rollos";0;Abarrotes;und;13;0;0
+B250;"Toallas de cocina rollo";0;Abarrotes;und;13;0;0
+B251;"Insecticida en aerosol";0;Abarrotes;und;13;0;0
+B252;"Espirales contra zancudos caja";0;Abarrotes;und;13;0;0
+B253;"Escoba";0;Abarrotes;und;13;0;0
+B254;"Palo de piso";0;Abarrotes;und;13;0;0
+B255;"Jabón de baño barra";0;Abarrotes;und;13;0;0
+B256;"Champú 400ml";0;Abarrotes;und;13;0;0
+B257;"Champú sobre";0;Abarrotes;und;13;0;0
+B258;"Acondicionador 400ml";0;Abarrotes;und;13;0;0
+B259;"Pasta dental 100ml";0;Abarrotes;und;13;0;0
+B260;"Cepillo dental";0;Abarrotes;und;13;0;0
+B261;"Desodorante en barra";0;Abarrotes;und;13;0;0
+B262;"Desodorante en aerosol";0;Abarrotes;und;13;0;0
+B263;"Rasuradora desechable";0;Abarrotes;und;13;0;0
+B264;"Toallas sanitarias paquete";0;Abarrotes;und;13;0;0
+B265;"Pañales paquete";0;Abarrotes;und;13;0;0
+B266;"Toallitas húmedas paquete";0;Abarrotes;und;13;0;0
+B267;"Papel facial caja";0;Abarrotes;und;13;0;0
+B268;"Alcohol en gel 250ml";0;Abarrotes;und;13;0;0
+B269;"Alcohol líquido 500ml";0;Abarrotes;und;13;0;0
+B270;"Curitas caja";0;Abarrotes;und;13;0;0
+B271;"Preservativos caja 3";0;Abarrotes;und;13;0;0
+B272;"Bloqueador solar 120ml";0;Abarrotes;und;13;0;0
+B273;"Repelente 120ml";0;Abarrotes;und;13;0;0
+B274;"Papa";0;Verduras;kg;13;0;0
+B275;"Tomate";0;Verduras;kg;13;0;0
+B276;"Cebolla";0;Verduras;kg;13;0;0
+B277;"Cebolla morada";0;Verduras;kg;13;0;0
+B278;"Chile dulce";0;Verduras;kg;13;0;0
+B279;"Zanahoria";0;Verduras;kg;13;0;0
+B280;"Repollo";0;Verduras;kg;13;0;0
+B281;"Chayote";0;Verduras;kg;13;0;0
+B282;"Yuca";0;Verduras;kg;13;0;0
+B283;"Camote";0;Verduras;kg;13;0;0
+B284;"Ayote";0;Verduras;kg;13;0;0
+B285;"Pepino";0;Verduras;kg;13;0;0
+B286;"Brócoli";0;Verduras;kg;13;0;0
+B287;"Coliflor";0;Verduras;kg;13;0;0
+B288;"Vainica";0;Verduras;kg;13;0;0
+B289;"Remolacha";0;Verduras;kg;13;0;0
+B290;"Elote";0;Verduras;kg;13;0;0
+B291;"Ajo";0;Verduras;kg;13;0;0
+B292;"Jengibre";0;Verduras;kg;13;0;0
+B293;"Plátano verde";0;Verduras;kg;13;0;0
+B294;"Plátano maduro";0;Verduras;kg;13;0;0
+B295;"Lechuga unidad";0;Verduras;und;13;0;0
+B296;"Culantro rollo";0;Verduras;und;13;0;0
+B297;"Apio rollo";0;Verduras;und;13;0;0
+B298;"Cebollín rollo";0;Verduras;und;13;0;0
+B299;"Espinaca rollo";0;Verduras;und;13;0;0
+B300;"Mostaza china rollo";0;Verduras;und;13;0;0
+B301;"Rábano rollo";0;Verduras;und;13;0;0
+B302;"Chile picante unidad";0;Verduras;und;13;0;0
+B303;"Banano";0;Verduras;kg;13;0;0
+B304;"Limón mesino";0;Verduras;kg;13;0;0
+B305;"Limón mandarina";0;Verduras;kg;13;0;0
+B306;"Naranja";0;Verduras;kg;13;0;0
+B307;"Mandarina";0;Verduras;kg;13;0;0
+B308;"Manzana roja";0;Verduras;kg;13;0;0
+B309;"Manzana verde";0;Verduras;kg;13;0;0
+B310;"Uvas";0;Verduras;kg;13;0;0
+B311;"Papaya";0;Verduras;kg;13;0;0
+B312;"Sandía";0;Verduras;kg;13;0;0
+B313;"Melón";0;Verduras;kg;13;0;0
+B314;"Mango";0;Verduras;kg;13;0;0
+B315;"Aguacate";0;Verduras;kg;13;0;0
+B316;"Fresas";0;Verduras;kg;13;0;0
+B317;"Mora";0;Verduras;kg;13;0;0
+B318;"Maracuyá";0;Verduras;kg;13;0;0
+B319;"Cas";0;Verduras;kg;13;0;0
+B320;"Guayaba";0;Verduras;kg;13;0;0
+B321;"Tamarindo";0;Verduras;kg;13;0;0
+B322;"Piña unidad";0;Verduras;und;13;0;0
+B323;"Coco unidad";0;Verduras;und;13;0;0
+B324;"Pipa unidad";0;Verduras;und;13;0;0
