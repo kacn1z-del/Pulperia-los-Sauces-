@@ -2,15 +2,16 @@
 
 - `index.html`: toda la página. Sin conexión configurada funciona como demostración.
 - `supabase/schema.sql`: la base de datos.
+- `supabase/02-usuarios.sql`: crear y quitar usuarios desde la página.
 
 ## Ponerlo a trabajar
 
-1. **Base de datos.** Cree un proyecto nuevo en Supabase. En *SQL Editor* pegue todo `supabase/schema.sql` y pulse *Run* una sola vez.
+1. **Base de datos.** Cree un proyecto nuevo en Supabase. En *SQL Editor* pegue todo `supabase/schema.sql` y pulse *Run* una sola vez. Después haga lo mismo con `supabase/02-usuarios.sql`.
 2. **Su usuario.** En *Authentication > Users > Add user* créese primero usted, con *Auto Confirm User* marcado. El usuario más antiguo queda como administrador, aunque lo haya creado antes del paso 1.
 3. **Cierre el registro público.** En la configuración de *Authentication* desactive que cualquiera pueda registrarse.
 4. **Conexión.** En la configuración de API del proyecto copie la URL y la clave *publishable* (o *anon*). Péguelas en `CONFIG`, al inicio de `index.html`. Nunca use la clave *secret* ni *service_role*.
 5. **Publicar.** Suba `index.html` a un sitio con HTTPS (Vercel, GitHub Pages u otro) y ábralo en cada caja.
-6. **Cajeros.** Créelos igual que en el paso 2. Luego, en la página, *Ajustes > Usuarios*, actívelos.
+6. **Cajeros.** Créelos en la página: *Ajustes > Usuarios > Agregar usuario*.
 7. **Productos.** *Productos > Importar lista* con un CSV: `codigo, nombre, precio, categoria, unidad, iva, existencia, minimo, cabys`. Solo las tres primeras son obligatorias. Revise la tarifa de IVA de cada producto: si falta, se usa 13 %.
 
 ## Impresora de 58 mm
