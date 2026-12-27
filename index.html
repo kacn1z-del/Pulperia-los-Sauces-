@@ -156,7 +156,7 @@ const nube = (() => {
         headers: {'Content-Type': 'application/json', apikey: CONFIG.clave, ...(token ? {Authorization: 'Bearer ' + token} : {})}});
       const t = await r.text(); j = t ? JSON.parse(t) : null;
     } catch { throw new Fallo('No hay conexión con el servidor.', true); }
-    if (!r.ok) { const e = new Fallo(j?.message || j?.msg || j?.error_description || 'Error del servidor', r.status >= 500); e.status = r.status; throw e; }
+    if (!r.ok) { const e = new Fallo(j?.message || j?.msg || j?.error_description || 'Error del servidor', r.status >= 500); e.status = r.status; e.codigo = j?.error_code; throw e; }
     return j;
   };
   const pon = s => { ses = s && {a: s.access_token, r: s.refresh_token, v: Date.now() + s.expires_in * 1000}; guarda('pos_sesion', ses); };
@@ -172,7 +172,7 @@ const nube = (() => {
   };
   return {
     get dentro() { return !!ses; },
-    async entrar(email, password) { try { pon(await pide('/auth/v1/token?grant_type=password', {email, password})); } catch (e) { throw new Fallo(e.status === 400 ? 'Correo o contraseña incorrectos.' : e.message); } },
+    async entrar(email, password) { try { pon(await pide('/auth/v1/token?grant_type=password', {email, password})); } catch (e) { throw new Fallo(e.codigo === 'email_not_confirmed' ? 'Su correo está sin confirmar en Supabase. Pídale al administrador que lo confirme.' : e.status === 400 ? 'Correo o contraseña incorrectos.' : e.message); } },
     salir() { pon(null); },
     async rpc(f, a = {}) { return pide('/rest/v1/rpc/pos_' + f, a, await token()); }
   };
