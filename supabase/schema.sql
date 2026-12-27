@@ -146,6 +146,12 @@ end $$;
 create trigger pos_usuario_nuevo after insert on auth.users
   for each row execute function public.pos_usuario_nuevo();
 
+-- Usuarios creados antes de ejecutar este archivo: el más antiguo queda como administrador.
+insert into public.pos_perfiles (id, correo, nombre, rol, activo)
+select id, email, coalesce(nullif(split_part(email,'@',1),''),'Usuario'),
+  case when n = 1 then 'admin' else 'cajero' end, n = 1
+from (select id, email, row_number() over (order by created_at, id) as n from auth.users) x;
+
 -- Quién llama. Falla si no está activo o si se exige administrador.
 create function public.pos_yo(p_admin boolean default false) returns public.pos_perfiles
 language plpgsql stable security definer set search_path = '' as $$
