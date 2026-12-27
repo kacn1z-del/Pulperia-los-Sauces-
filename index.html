@@ -94,6 +94,7 @@ dialog::backdrop{background:rgb(20 4 34/.65)}dialog form,dialog .cu{padding:22px
 .gde{font-size:44px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
 #recibido{font-size:26px;font-weight:700}.err{color:var(--mal);font-weight:600}.err:empty{display:none}
 .vista{background:#d9d2df;padding:14px;border-radius:8px;overflow:auto;max-height:46dvh}.vista .tq{margin:auto;box-shadow:0 2px 8px #0004}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--acc)}summary::before{content:'+';width:1.2em;font-size:20px}[open]>summary::before{content:'−'}
 /* Tiquete 58 mm: 48 mm imprimibles */
 .tq{width:58mm;padding:2mm 5mm 4mm;background:#fff;color:#000;font:11.5px/1.3 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}
 .tq .c{text-align:center}.tq h4{margin:0;font:italic 700 16px/1.15 'Noto Serif',Georgia,serif;text-align:center}.tq svg{display:block;width:13mm;margin:0 auto 1mm}
@@ -156,7 +157,7 @@ const nube = (() => {
         headers: {'Content-Type': 'application/json', apikey: CONFIG.clave, ...(token ? {Authorization: 'Bearer ' + token} : {})}});
       const t = await r.text(); j = t ? JSON.parse(t) : null;
     } catch { throw new Fallo('No hay conexión con el servidor.', true); }
-    if (!r.ok) { const e = new Fallo(j?.code === 'PGRST202' ? 'Falta actualizar la base de datos: ejecute 02-usuarios.sql en Supabase.' : j?.message || j?.msg || j?.error_description || 'Error del servidor', r.status >= 500); e.status = r.status; e.codigo = j?.error_code; throw e; }
+    if (!r.ok) { const e = new Fallo(j?.code === 'PGRST202' ? 'Falta actualizar la base de datos: ejecute ' + (ruta.includes('cliente_venta') ? '03-cliente.sql' : '02-usuarios.sql') + ' en Supabase.' : j?.message || j?.msg || j?.error_description || 'Error del servidor', r.status >= 500); e.status = r.status; e.codigo = j?.error_code; throw e; }
     return j;
   };
   const pon = s => { ses = s && {a: s.access_token, r: s.refresh_token, v: Date.now() + s.expires_in * 1000}; guarda('pos_sesion', ses); };
@@ -214,6 +215,7 @@ const demo = (() => {
       d.ventas.push(v); return conEstado(v); },
     anular_venta(a) { const v = d.ventas.find(v => v.id === a.p_id); if (v.anulada_en) mal('La venta ya estaba anulada'); if (!conEstado(v).turno_abierto) mal('Esa caja ya cerró. Registre la devolución como salida de efectivo y ajuste el inventario.');
       Object.assign(v, {anulada_en: ahora(), anulada_por: d.usuarios[0].nombre, anulada_motivo: a.p_motivo}); for (const l of v.lineas) if (l.unidad !== 'serv') { const p = d.productos.find(p => p.id === l.producto_id); p.existencia = r3(p.existencia + l.cantidad); } return conEstado(v); },
+    cliente_venta(a) { const v = d.ventas.find(v => v.id === a.p_id); Object.assign(v, {cliente_nombre: a.p_nombre, cliente_cedula: a.p_cedula, cliente_telefono: a.p_telefono}); return conEstado(v); },
     ventas_lista: a => rango(d.ventas, a).map(conEstado).reverse(),
     reporte(a) { const v = rango(d.ventas, a).filter(v => !v.anulada_en), ls = v.flatMap(x => x.lineas), por = m => suma(v.filter(x => x.metodo === m), x => x.total);
       const grupo = (k, f) => Object.values(ls.reduce((o, l) => { const g = o[l[k]] ??= f(l); g.total += l.total; g.cantidad += l.cantidad; g.iva += l.iva; return o; }, {})).sort((x, y) => y.total - x.total);
@@ -282,7 +284,8 @@ function pintaEntrada(m = '') {
     <form data-f="entrar"><h2>Entrar a la caja</h2><label>Correo<input id="correo" name="correo" type="email" autocomplete="username" required></label><label>Contraseña<input id="clave" name="clave" type="password" autocomplete="current-password" required></label><p class="err" role="alert">${esc(m)}</p><button class="pri">Entrar</button></form></div>`;
 }
 const pintaVista = () => { const v = $('#vista'); if (v) { v.innerHTML = V[S.vista](); if (S.vista === 'vender') { pintaProds(); pintaCuenta(); enfoca(); } } };
-const enfoca = () => { if (S.vista === 'vender' && !$('#dlg').open && matchMedia('(hover:hover)').matches) $('#escaner')?.focus({preventScroll: true}); };
+// Al cerrar un diálogo el navegador devuelve el foco sin cursor de texto y el lector no escribe: hay que soltarlo y darlo otra vez.
+const enfoca = () => { const e = $('#escaner'); if (S.vista !== 'vender' || !e || $('#dlg').open || !matchMedia('(any-hover:hover)').matches || (document.activeElement === e && e.value)) return; e.blur(); void e.offsetWidth; e.focus({preventScroll: true}); };
 
 const V = {
   vender: () => !S.ini.turno ? `<div class="pila"><h1>Abra una caja para vender</h1>${vistaCajas()}</div>` : `<div class="venta"><div class="izq"><div class="arriba">
@@ -352,10 +355,11 @@ async function escanea(txt) {
 
 // ---------- Diálogos ----------
 const abreDlg = h => { const d = $('#dlg'); d.innerHTML = h; if (!d.open) d.showModal(); d.querySelector('[autofocus]')?.focus(); d.querySelector('input[autofocus]')?.select(); };
-const cierraDlg = () => { if ($('#dlg').open) $('#dlg').close(); };
+const cierraDlg = () => { if ($('#dlg').open) { $('#dlg').close(); enfoca(); } };
 $('#dlg').addEventListener('close', () => { $('#dlg').innerHTML = ''; setTimeout(enfoca); });
 $('#dlg').addEventListener('cancel', e => { if (ocupado) e.preventDefault(); });
 const botones = (t, mal) => `<p class="err" role="alert"></p><div class="fila sep"><button type="button" data-a="cerrar">Cancelar</button><button class="${mal ? 'mal' : 'pri'}">${t}</button></div>`;
+const camposCliente = (v = {}, foco) => `<label>Nombre del cliente<input id="cl_nombre" name="cnombre" value="${esc(v.cliente_nombre)}" maxlength="80" autocomplete="off" ${foco ? 'autofocus' : ''}></label><div class="g2"><label>Cédula<input id="cl_cedula" name="ccedula" value="${esc(v.cliente_cedula)}" maxlength="30" autocomplete="off"></label><label>Teléfono<input id="cl_telefono" name="ctelefono" value="${esc(v.cliente_telefono)}" type="tel" maxlength="30" autocomplete="off"></label></div>`;
 const campoClave = (k, t, ayuda, foco) => `<label>${t}<input id="c_${k}" name="${k}" type="password" minlength="8" maxlength="72" autocomplete="new-password" required ${foco ? 'autofocus' : ''}>${ayuda ? `<small>${ayuda}</small>` : ''}</label>`;
 const verClave = '<label class="chk"><input type="checkbox" id="ver">Mostrar contraseña</label>';
 const avisa = (t, p) => abreDlg(`<div class="cu"><h2>${esc(t)}</h2><p>${esc(p)}</p><button class="pri" data-a="cerrar" autofocus>Listo</button></div>`);
@@ -364,7 +368,7 @@ function dlgCobro() { if (!carro.l.length || ocupado) return; const {total} = ca
   abreDlg(`<form data-f="cobro" novalidate><div><p>Total a cobrar</p><p class="gde">${col(total)}</p></div><div class="met" role="radiogroup" aria-label="Forma de pago">${Object.entries(METODO).map(([k, n], i) => `<label><input type="radio" id="m_${k}" name="metodo" value="${k}" ${i ? '' : 'checked'}><span>${n}</span></label>`).join('')}</div>
     <div id="ef" class="pila"><label>Efectivo recibido<input id="recibido" name="recibido" inputmode="decimal" autocomplete="off" autofocus></label><div class="fila" style="gap:8px">${b.map((x, i) => `<button type="button" data-a="billete" data-v="${x}">${i ? col(x) : 'Exacto'}</button>`).join('')}</div><p>Vuelto: <b id="vuelto" style="font-size:24px">₡0</b></p></div>
     <label id="refe" hidden>Número de comprobante (opcional)<input id="referencia" name="referencia" maxlength="40" autocomplete="off"></label>
-    <label>Descuento (%)<input id="descuento" name="descuento" inputmode="decimal" value="${String(carro.desc).replace('.', ',')}" autocomplete="off"><small>${admin() ? '' : `Máximo ${S.ini.negocio.descuento_max} %`}</small></label>${botones('Cobrar')}</form>`); }
+    <label>Descuento (%)<input id="descuento" name="descuento" inputmode="decimal" value="${String(carro.desc).replace('.', ',')}" autocomplete="off"><small>${admin() ? '' : `Máximo ${S.ini.negocio.descuento_max} %`}</small></label><details><summary>Datos del cliente (opcional)</summary><div class="pila">${camposCliente()}</div></details>${botones('Cobrar')}</form>`); }
 const vuelto = () => { const r = monto($('#recibido')?.value), e = $('#vuelto'); if (e) { const v = r - calcula().total; e.textContent = isNaN(r) ? '₡0' : v < 0 ? 'faltan ' + col(-v) : col(v); e.className = v < 0 ? 'bajo' : ''; } };
 const opc = (l, v) => l.map(([k, n]) => `<option value="${k}" ${String(k) === String(v) ? 'selected' : ''}>${n}</option>`).join('');
 function dlgProducto(p, codigo = '') { const n = !p; p ||= {codigo, nombre: '', categoria: 'Abarrotes', unidad: 'und', cabys: '', precio: '', iva: 13, minimo: 0, activo: true};
@@ -378,7 +382,7 @@ function dlgProducto(p, codigo = '') { const n = !p; p ||= {codigo, nombre: '', 
 const fil = (a, b, c = '') => `<div class="r ${c}"><span>${a}</span><span>${b}</span></div>`;
 const cabeza = () => { const n = S.ini.negocio; return `${CARRO}<h4>${esc(n.nombre)}</h4><div class="c">${[n.cedula && 'Cédula ' + n.cedula, n.telefono && 'Tel. ' + n.telefono, n.direccion].filter(Boolean).map(esc).join('<br>')}</div><hr>`; };
 function tqVenta(v) { const n = S.ini.negocio, ivas = {}; for (const l of v.lineas) (ivas[l.iva_tasa] ??= [0])[0] += l.iva;
-  return `<div class="tq">${cabeza()}${v.anulada_en ? '<div class="c t">ANULADA</div>' : ''}${fil('Tiquete', v.numero)}${fil('Fecha', fecha(v.creado_en))}${fil(esc(v.caja), esc(v.cajero))}<hr>
+  return `<div class="tq">${cabeza()}${v.anulada_en ? '<div class="c t">ANULADA</div>' : ''}${fil('Tiquete', v.numero)}${fil('Fecha', fecha(v.creado_en))}${fil(esc(v.caja), esc(v.cajero))}${[['Cliente', v.cliente_nombre], ['Cédula', v.cliente_cedula], ['Teléfono', v.cliente_telefono]].filter(x => x[1]).map((x, i) => (i ? '' : '<hr>') + `<div>${x[0]}: ${esc(x[1])}</div>`).join('')}<hr>
     ${v.lineas.map(l => `<div>${esc(l.nombre)}</div>${fil(`${cant(l.cantidad)}${l.unidad === 'kg' ? ' kg' : ''} x ${col(l.precio)}`, col(linea(l.precio, l.cantidad)))}`).join('')}<hr>
     ${v.descuento ? fil('Subtotal', col(v.total + v.descuento)) + fil(`Descuento ${cant(v.descuento_pct)} %`, '−' + col(v.descuento)) : ''}${fil('TOTAL', col(v.total), 't')}${fil('Pago', METODO[v.metodo])}${v.referencia ? fil('Comprobante', esc(v.referencia)) : ''}${v.metodo === 'efectivo' ? fil('Recibido', col(v.recibido)) + fil('Vuelto', col(v.vuelto)) : ''}<hr>
     ${Object.entries(ivas).sort((a, b) => b[0] - a[0]).map(([t, [i]]) => +t ? fil(`IVA ${+t} % incluido`, col(Math.round(i * 100) / 100)) : fil('Incluye exentos', '')).join('')}
@@ -388,6 +392,13 @@ let tq = '';
 function imprime() { if (enMarco) return; const e = $('#print'); e.innerHTML = tq; const mm = Math.ceil(e.firstElementChild.getBoundingClientRect().height * 25.4 / 96) + 3;
   $('#hoja').textContent = `@page{size:58mm ${Math.max(mm, 60)}mm;margin:0}`; window.print(); }
 const dlgTiquete = (cab, h, extra = '', nueva) => { tq = h; abreDlg(`<div class="cu" ${nueva ? 'data-nueva' : ''}>${cab}<div class="vista" tabindex="0" aria-label="Tiquete">${h}</div>${enMarco ? '<p class="sua">Esta vista previa no puede imprimir. Al abrir la página en su propio sitio aparece el botón Imprimir.</p>' : ''}<p class="err" role="alert"></p><div class="fila sep">${extra || '<span></span>'}<div class="fila">${enMarco ? '' : '<button data-a="imprime">Imprimir</button>'}<button class="pri" data-a="cerrar" autofocus>${nueva ? 'Nueva venta' : 'Listo'}</button></div></div></div>`); };
+
+let actual = null; // venta que se está viendo: {v, nueva}
+const datosCliente = d => ({p_nombre: d.cnombre.trim(), p_cedula: d.ccedula.trim(), p_telefono: d.ctelefono.trim()});
+function verVenta(v, nueva, aviso = '') { actual = {v, nueva};
+  const cab = !nueva ? `<h2>Venta ${v.numero}</h2>${v.anulada_en ? `<p class="bajo">Anulada por ${esc(v.anulada_por)}: ${esc(v.anulada_motivo)}</p>` : ''}` : v.metodo === 'efectivo' ? `<div><p>Vuelto</p><p class="gde">${col(v.vuelto)}</p></div>` : `<div><p>Pagado con ${METODO[v.metodo]}</p><p class="gde">${col(v.total)}</p></div>`;
+  dlgTiquete(cab, tqVenta(v), `<div class="fila"><button data-a="cliente">Datos del cliente</button>${!nueva && admin() && !v.anulada_en && v.turno_abierto ? `<button class="mal" data-a="anula" data-v="${v.id}">Anular venta</button>` : ''}</div>`, nueva);
+  if (aviso) $('#dlg .err').textContent = aviso; }
 
 // ---------- Importar y exportar ----------
 let filasImp = [];
@@ -401,7 +412,7 @@ function revisaCsv(t) { const R = leeCsv(t), cab = (R.shift() || []).map(x => no
     ya.add(codigo); m ? er.push(`Fila ${n}: ${m}`) : ok.push({codigo, nombre: g('nombre'), categoria, unidad, cabys, precio, iva, existencia, minimo}); });
   return {ok, er}; }
 function exporta() { const c = v => { v = String(v ?? ''); if (/^[=+@-]/.test(v) && isNaN(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
-  const t = [['Número', 'Fecha', 'Caja', 'Cajero', 'Pago', 'Comprobante', 'Descuento', 'IVA', 'Total', 'Anulada', 'Productos'], ...S.ventas.map(v => [v.numero, fecha(v.creado_en), v.caja, v.cajero, METODO[v.metodo], v.referencia, v.descuento, String(v.iva).replace('.', ','), v.total, v.anulada_en ? 'Sí: ' + v.anulada_motivo : 'No', v.lineas.map(l => `${cant(l.cantidad)} ${l.nombre}`).join('; ')])].map(f => f.map(c).join(';')).join('\r\n');
+  const t = [['Número', 'Fecha', 'Caja', 'Cajero', 'Pago', 'Comprobante', 'Cliente', 'Cédula', 'Teléfono', 'Descuento', 'IVA', 'Total', 'Anulada', 'Productos'], ...S.ventas.map(v => [v.numero, fecha(v.creado_en), v.caja, v.cajero, METODO[v.metodo], v.referencia, v.cliente_nombre, v.cliente_cedula, v.cliente_telefono, v.descuento, String(v.iva).replace('.', ','), v.total, v.anulada_en ? 'Sí: ' + v.anulada_motivo : 'No', v.lineas.map(l => `${cant(l.cantidad)} ${l.nombre}`).join('; ')])].map(f => f.map(c).join(';')).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + t], {type: 'text/csv'})); a.download = `ventas-${S.desde}-a-${S.al}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 
 // ---------- Acciones ----------
@@ -423,7 +434,8 @@ const A = {
   nuevo(v) { dlgProducto(null, v || ''); }, edita(v) { dlgProducto(prodDe(v)); },
   ajusta(v) { const p = prodDe(v); abreDlg(`<form data-f="ajusta" data-id="${v}"><h2>Inventario de ${esc(p.nombre)}</h2><p>Quedan <b>${cant(p.existencia)}${p.unidad === 'kg' ? ' kg' : ''}</b></p><label>Cantidad que entra o sale<input id="cantidad" name="cantidad" inputmode="text" autocomplete="off" autofocus required><small>12 suma doce. −2 resta dos.</small></label><label>Motivo<input id="motivo" name="motivo" value="Compra a proveedor" required maxlength="120" autocomplete="off"></label>${botones('Guardar ajuste')}</form>`); },
   importa() { filasImp = []; abreDlg(`<form data-f="importa"><h2>Importar lista de productos</h2><p>En Excel, guarde la hoja como CSV. La primera fila lleva los nombres de las columnas: <b>codigo, nombre, precio</b> y, si quiere, categoria, unidad (und, kg, serv), iva, existencia, minimo, cabys.</p><p class="sua">Si el código ya existe se actualizan los datos, pero no la existencia.</p><label>Archivo CSV<input type="file" id="csv" accept=".csv,.txt,text/csv"></label><div id="prev"></div>${botones('Importar')}</form>`); },
-  verventa(v) { const x = S.ventas.find(x => x.id === v); dlgTiquete(`<h2>Venta ${x.numero}</h2>${x.anulada_en ? `<p class="bajo">Anulada por ${esc(x.anulada_por)}: ${esc(x.anulada_motivo)}</p>` : ''}`, tqVenta(x), admin() && !x.anulada_en && x.turno_abierto ? `<button class="mal" data-a="anula" data-v="${v}">Anular venta</button>` : ''); },
+  verventa(v) { verVenta(S.ventas.find(x => x.id === v), false); },
+  cliente() { abreDlg(`<form data-f="cliente"><h2>Datos del cliente</h2><p>Salen en el tiquete ${actual.v.numero}. Llene solo lo que necesite.</p>${camposCliente(actual.v, true)}${botones(enMarco ? 'Guardar' : 'Guardar e imprimir')}</form>`); },
   anula(v) { const x = S.ventas.find(x => x.id === v); abreDlg(`<form data-f="anula" data-id="${v}"><h2>Anular la venta ${x.numero}</h2><p>Los productos vuelven al inventario. Devuelva ${col(x.total)} al cliente.</p><label>Motivo<input id="motivo" name="motivo" required maxlength="160" autocomplete="off" autofocus></label>${botones('Anular venta', true)}</form>`); },
   vercierre(v) { dlgTiquete('<h2>Cierre de caja</h2>', tqCierre(S.rep.turnos.find(t => t.id === +v))); },
   prueba() { dlgTiquete('<h2>Tiquete de prueba</h2>', tqVenta({numero: 0, creado_en: new Date(), caja: 'Caja 1', cajero: S.ini.perfil.nombre, descuento: 0, total: 1500, metodo: 'efectivo', recibido: 2000, vuelto: 500, lineas: [{nombre: 'Producto de prueba ñ á ₡', cantidad: 1, unidad: 'und', precio: 1500, iva_tasa: 13, iva: 172.57, total: 1500}]})); },
@@ -452,9 +464,12 @@ const F = {
     catch (e) { if (e.red) throw new Fallo('Se cortó la conexión y no se sabe si la venta quedó. No cambie la cuenta: vuelva a tocar Cobrar y no se duplicará.', true);
       if (/precio|inactivo/.test(e.message)) { await sincroniza().catch(() => {}); cierraDlg(); S.dice = {t: e.message, c: 'mal'}; pintaDice(); pintaCuenta(); pito(false); return; } throw e; }
     carro = {id: null, desc: 0, l: []}; S.dice = null; guardaCarro(); sincroniza().then(pintaProds).catch(() => {}); pintaCuenta(); pintaDice();
-    dlgTiquete(v.metodo === 'efectivo' ? `<div><p>Vuelto</p><p class="gde">${col(v.vuelto)}</p></div>` : `<div><p>Pagado con ${METODO[v.metodo]}</p><p class="gde">${col(v.total)}</p></div>`, tqVenta(v), '', true);
-    if (lee('pos_auto') !== false) setTimeout(imprime, 50);
+    const cl = datosCliente(d); let aviso = '';
+    if (cl.p_nombre || cl.p_cedula || cl.p_telefono) try { v = await api.rpc('cliente_venta', {p_id: v.id, ...cl}); } catch (e) { aviso = 'La venta sí se cobró, pero no se guardaron los datos del cliente. ' + e.message; }
+    verVenta(v, true, aviso);
+    if (!aviso && lee('pos_auto') !== false) setTimeout(imprime, 50);
   },
+  async cliente(d) { const {v: x, nueva} = actual, v = await api.rpc('cliente_venta', {p_id: x.id, ...datosCliente(d)}); S.ventas = S.ventas.map(y => y.id === v.id ? v : y); verVenta(v, nueva); setTimeout(imprime, 50); },
   async abre(d, id) { await api.rpc('abrir_turno', {p_caja: +id, p_fondo: pide(monto(d.fondo), 'Escriba el monto')}); await recargaInicio(); cierraDlg(); S.vista = 'vender'; pinta(); },
   async cierra(d, id) { const t = await api.rpc('cerrar_turno', {p_turno: +id, p_contado: pide(monto(d.contado), 'Escriba el efectivo contado'), p_nota: d.nota}); await recargaInicio().catch(() => {}); if (S.vista === 'reportes') await carga().catch(() => {}); pinta(); dlgTiquete(`<div><p>${t.diferencia < 0 ? 'Faltan' : t.diferencia > 0 ? 'Sobran' : 'La caja cuadra'}</p><p class="gde">${t.diferencia ? col(Math.abs(t.diferencia)) : 'Todo bien'}</p></div>`, tqCierre(t)); },
   async mueve(d, id) { const m = pide(monto(d.monto), 'Escriba el monto'); if (!m) throw new Fallo('El monto debe ser mayor que cero'); await api.rpc('mover_caja', {p_tipo: id, p_monto: m, p_motivo: d.motivo}); await recargaInicio(); cierraDlg(); pinta(); },

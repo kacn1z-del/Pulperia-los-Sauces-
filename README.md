@@ -3,10 +3,11 @@
 - `index.html`: toda la página. Sin conexión configurada funciona como demostración.
 - `supabase/schema.sql`: la base de datos.
 - `supabase/02-usuarios.sql`: crear y quitar usuarios desde la página.
+- `supabase/03-cliente.sql`: datos del cliente en el tiquete.
 
 ## Ponerlo a trabajar
 
-1. **Base de datos.** Cree un proyecto nuevo en Supabase. En *SQL Editor* pegue todo `supabase/schema.sql` y pulse *Run* una sola vez. Después haga lo mismo con `supabase/02-usuarios.sql`.
+1. **Base de datos.** Cree un proyecto nuevo en Supabase. En *SQL Editor* pegue todo `supabase/schema.sql` y pulse *Run* una sola vez. Después haga lo mismo con `02-usuarios.sql` y `03-cliente.sql`, en ese orden.
 2. **Su usuario.** En *Authentication > Users > Add user* créese primero usted, con *Auto Confirm User* marcado. El usuario más antiguo queda como administrador, aunque lo haya creado antes del paso 1.
 3. **Cierre el registro público.** En la configuración de *Authentication* desactive que cualquiera pueda registrarse.
 4. **Conexión.** En la configuración de API del proyecto copie la URL y la clave *publishable* (o *anon*). Péguelas en `CONFIG`, al inicio de `index.html`. Nunca use la clave *secret* ni *service_role*.
